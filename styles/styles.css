@@ -1,0 +1,63 @@
+/* GrantPilot: retrieved sources */
+
+.sources h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.sources {
+    max-height: 660px;
+    overflow: auto;
+}
+
+.source {
+    margin-bottom: 10px;
+    padding: 14px;
+    border: 1px solid var(--border-color-primary);
+    border-radius: 8px;
+    background: var(--block-background-fill);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.source h1,
+.source h2,
+.source h3,
+.source h4 {
+    margin: 12px 0 6px;
+    font-size: 14px;
+}
+
+.sources-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--body-text-color-subdued);
+}
+
+.source table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.source th,
+.source td {
+    padding: 6px 10px;
+    border: 1px solid var(--border-color-primary);
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* hide the empty header added to headerless rows */
+.source thead:not(:has(th:not(:empty))) {
+    display: none;
+}
+
+.source-label {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-color-primary);
+    font-weight: 700;
+}
