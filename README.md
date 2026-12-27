@@ -1,7 +1,6 @@
 # GrantPilot
 ### An AI-Powered Grant Compliance and Proposal Intelligence System
 
-**Status:** Phase 1 — Baseline RAG implemented  
 **Project type:** AI Engineering / Retrieval-Augmented Generation (RAG)  
 **Primary domain:** NGO Grant Management and Donor Compliance
 
@@ -18,6 +17,9 @@ GrantPilot aims to address this challenge through Retrieval-Augmented Generation
 The project uses **Rift Valley**, a fictional Ethiopian nonprofit organization, as its demonstration environment. Its knowledge base brings together donor regulations, synthetic internal organizational documents, and real-world external project references.
 
 The long-term goal is to develop a context-aware grant intelligence system that can support compliance research, grant preparation, and organizational decision-making.
+
+![App](assets/app.png)
+
 
 ## Project Objectives
 
@@ -221,8 +223,8 @@ GrantPilot is being developed incrementally. Each phase builds upon the previous
 | Phase | Focus | Status |
 |---|---|---|
 | 01 | Baseline RAG pipeline | Implemented |
-| 02 | Conversational RAG and conversation history | Planned |
-| 03 | Baseline retrieval and answer evaluation | Planned |
+| 02 | Conversational RAG and conversation history | Implemented |
+| 03 | Baseline retrieval and answer evaluation | Implemented |
 | 04 | RAG optimization experiments | Planned |
 | 05 | Comparative evaluation of baseline and optimized systems | Planned |
 | 06 | Role-based access control and secure retrieval | Planned |
@@ -230,20 +232,58 @@ GrantPilot is being developed incrementally. Each phase builds upon the previous
 
 ## Evaluation Strategy
 
-An important part of this project is not simply making the system answer questions, but measuring how well it performs.
+GrantPilot includes an evaluation pipeline to assess the quality of document retrieval and AI-generated answers. The objective is to establish a measurable baseline that can be used to evaluate and compare future RAG improvements.
 
-The evaluation stage will establish a baseline and assess improvements using a consistent test dataset.
+### Evaluation Methodology
 
-Potential evaluation dimensions include:
+The evaluation pipeline assesses two main components:
 
-- **Retrieval quality:** Whether the system retrieves the most relevant source passages.
-- **Answer relevance:** Whether generated answers address the user's question.
-- **Faithfulness:** Whether answers are supported by the retrieved context.
-- **Answer correctness:** Whether generated information is factually accurate against reference answers.
-- **Performance:** Response latency and API usage.
+**1. Retrieval Evaluation**
 
-Optimization techniques will be introduced and evaluated against the baseline to determine whether they provide measurable improvements.
+Retrieval quality is measured using:
 
+- **Mean Reciprocal Rank (MRR):** Measures how highly the first relevant document appears in the retrieved results.
+- **Normalized Discounted Cumulative Gain (nDCG):** Evaluates the ranking of relevant documents, giving higher importance to relevant results appearing near the top.
+- **Keyword Coverage:** Measures how many expected keywords are found in the retrieved documents.
+
+The current implementation uses keyword-based relevance matching.
+
+**2. Answer Evaluation**
+
+Generated answers are evaluated across three dimensions:
+
+- **Accuracy:** Whether the answer is factually correct compared with the reference answer and retrieved context.
+- **Completeness:** Whether the answer adequately covers the important information required by the question.
+- **Relevance:** Whether the answer directly addresses the user's question.
+
+### Evaluation Architecture
+
+GrantPilot uses separate models for answer generation and answer evaluation:
+
+- **Answer Generation — Gemini:** Google's Gemini model generates responses using the context retrieved from the knowledge base.
+- **Answer Evaluation — Llama 3.2:** A locally running Llama 3.2 model, served through Ollama, acts as the evaluation judge. It assesses generated answers without requiring an external API call for each evaluation.
+
+This separation allows the system to use a hosted model for response generation while performing answer evaluation locally.
+
+# Why Local Evaluation with Ollama?
+
+During the initial evaluation experiments, an external LLM API was used as the evaluation judge. However, repeated evaluation requests encountered API rate limits, particularly token-per-minute (TPM) restrictions caused by the large context passed to the judge.
+
+This created a bottleneck when running evaluations across the test dataset.
+
+To address this, the evaluation judge was moved to a locally hosted model using Ollama and Llama 3.2.
+
+
+### Evaluation Dashboard
+
+An interactive Gradio dashboard provides an interface for running evaluations and inspecting evaluation results.
+![Retrieval Evaluation](assets/retrieval.png)
+![Answer Evaluation](assets/answer.png)
+
+
+### Future Improvements
+
+The baseline evaluation will support future experiments involving hybrid search, reranking, query rewriting, and alternative chunking strategies. These optimizations will be evaluated against the baseline using a consistent test dataset to determine their impact on retrieval quality, answer quality, latency, and cost.
 ## Getting Started
 
 ### Prerequisites
@@ -258,7 +298,7 @@ Optimization techniques will be introduced and evaluated against the baseline to
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/DemazaZobel/GrantPilot>
 cd GrantPilot
 ```
 

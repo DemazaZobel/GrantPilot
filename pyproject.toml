@@ -1,7 +1,7 @@
 [project]
 name = "grantpilot"
 version = "0.1.0"
-description = "Add your description here"
+description = "An AI-powered grant compliance and proposal intelligence system."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -11,12 +11,18 @@ dependencies = [
     "langchain>=1.7.1",
     "langchain-chroma>=1.2.0",
     "langchain-community>=0.4.2",
+    "langchain-core>=1.9.6",
+    "langchain-google-genai>=4.6.1",
     "langchain-huggingface>=1.3.0",
+    "langchain-text-splitters>=1.2.0",
+    "litellm>=1.115.0",
+    "markdown-it-py>=4.4.0",
     "matplotlib>=3.11.2",
     "onnxruntime>=1.32.0",
     "openai>=3.74.1",
     "opentelemetry-sdk>=1.46.2",
     "plotly>=7.2.0",
+    "python-dotenv>=1.2.4",
     "requests>=2.34.2",
     "scikit-learn>=1.10.0",
     "sentence-transformers>=6.3.0",
